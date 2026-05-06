@@ -1,0 +1,7 @@
+Đoạn kiểm tra if (guestName == null) trong hàm hoàn toàn vô dụng vì cơ chế mặc định của annotation @CookieValue trong Spring MVC:
+
+Tính bắt buộc mặc định: Theo mặc định, annotation @CookieValue yêu cầu cookie được khai báo (guest_name) phải tồn tại trong request gửi lên từ trình duyệt.
+
+Cơ chế ném Exception: Khi một khách hàng mới truy cập lần đầu, trình duyệt chưa có cookie guest_name. Lúc này, Spring Boot sẽ kiểm tra tham số trước khi thực thi nội dung bên trong hàm. Vì không tìm thấy cookie, Spring sẽ ngay lập tức ném ra ngoại lệ MissingRequestCookieException và trả về lỗi 400 Bad Request.
+
+Kết quả: Do lỗi xảy ra ngay tại thời điểm xử lý tham số (parameter binding), luồng điều khiển của chương trình không bao giờ chạm được đến dòng code if (guestName == null) bên trong thân hàm.
